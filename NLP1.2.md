@@ -158,3 +158,22 @@ extension SearchViewController: UISearchResultsUpdating {
   }
 }
 ```
+
+## Refactor
+기존에 모두 MainScheduler에서 돌아가던 코드들을 SerialDispatchQueueScheduler를 활용하여 리팩토링
+```swift
+homeViewModel?.createAuthStateChangeHandler()
+  .subscribe(on: SerialDispatchQueueScheduler(qos: .userInitiated))
+```
+```swift
+homeViewModel?.fetchUserInfo(with: email)
+  .subscribe(on: SerialDispatchQueueScheduler(qos: .utility))
+```
+
+```swift
+viewModel.fetchHotPoems()
+  .subscribe(on: SerialDispatchQueueScheduler(qos: .utility))
+```
+
+
+
