@@ -175,5 +175,15 @@ viewModel.fetchHotPoems()
   .subscribe(on: SerialDispatchQueueScheduler(qos: .utility))
 ```
 
+## 1.2.2 DataSource의 분리.
+기존에 '오늘의 시'를 보여주던 TodayViewController에서 extension으로 UITableViewDataSource를 구현해주고 있었는데, TodayTableViewDataSource를 따로 생성하여 
+```swift
+final class TodayTableViewDataSource: NSObject, UITableViewDataSource {
+  //...
+}
+```
 
-
+```swift
+tableview.dataSource = todayTableViewDataSource 
+```
+이런 형식으로 변경시켜주었다.
