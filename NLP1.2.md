@@ -187,3 +187,28 @@ final class TodayTableViewDataSource: NSObject, UITableViewDataSource {
 tableview.dataSource = todayTableViewDataSource 
 ```
 이런 형식으로 변경시켜주었다.
+
+## 1.2.2 CombineLatest를 활용한 User Profile Header정보와 Poem정보를 가져오는 2가지 네트워크 요청을 합치기
+UserProfile View의 Header와 CollectionView에 필요한 네트워크 요청이 2가지가 나누어져있었다. 이를 combineLatest()를 활용하여 두가지 요청을 합쳐 한번에 업데이트 해주게 구현
+```swift
+  Observable
+      .combineLatest(userProfileService.fetchUser(with: email),
+                     userProfileService.fetchPoems(with: email)) { userResults, poemsResult in
+        switch userResults {
+        case .success(let userViewModel):
+          self.userViewModel = userViewModel
+        case .failure(let error):
+          print(error.message)
+        }
+        
+        switch poemsResult {
+        case .success(let poemsViewModel):
+          self.poemsViewModel = poemsViewModel
+        case .failure(let error):
+          print(error.message)
+        }
+      }.subscribe({ _ in
+        self.userProfileCollectionView?.reloadSections(IndexSet(integer: 0))
+      }).disposed(by: bag)
+
+```
