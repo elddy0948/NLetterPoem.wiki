@@ -3,6 +3,7 @@
 ## [Refactor🛠]
 
 * MyPage 구조 변경
+
 ![MyPageArchitecture-before](https://user-images.githubusercontent.com/40102795/141683261-0731d479-e233-4451-99db-23c278f04604.png)
 
 기존의 구조에서는 MyPageViewController라는 이름으로 내부에서 MyPage를 보여주어야 하는지 확인하는 과정과 다른 유저의 UserProfile 을 보여주어야 하는지를 구분하는 로직이 존재하여 코드가 깔끔하지 않고 난잡하였다. 그렇기에 조금 분리하여 우선 정리를 하여 깔끔하게 구조를 변경해보았다.
