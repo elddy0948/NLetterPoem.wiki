@@ -1,4 +1,4 @@
-# NLP 1.2.5 (진행중....)
+# NLP 1.2.5 ✅
 
 ## [Refactor🛠]
 * 곳곳에서 `navigationController.navigationBar.tintColor = .label` 해주던 부분을 `SceneDelegate.swift` 에서 `UINavigationBar.appearance().tintColor = .label` 로 한꺼번에 처리할 수 있도록 수정
