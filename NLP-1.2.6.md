@@ -18,4 +18,7 @@ FirestorePoemService (진행중)
 FirestoreUserService
 FirestoreTopicService
 
+* 기존에 Firebase extension을 Firestore+Rx.swift파일에 몰아서 구현하였는데 이를 각각 Query+Rx.swift, DocumentReference+Rx.swift, WriteBatch+Rx.swift로 나누어 구현
+
+
 * 위의 재구성을 활용하여 우선적으로 TodayViewController에 적용하여 현재 Topic을 보여주는 부분에서 생기는 에러를 해결할 예정
