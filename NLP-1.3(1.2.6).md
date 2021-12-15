@@ -22,3 +22,7 @@ FirestoreTopicService
 
 
 * 위의 재구성을 활용하여 우선적으로 TodayViewController에 적용하여 현재 Topic을 보여주는 부분에서 생기는 에러를 해결할 예정
+
+* ViewModel들의 재구성
+
+* ViewModel 재구성을 통한 리팩토링 진행
