@@ -24,5 +24,11 @@ FirestoreTopicService
 * 위의 재구성을 활용하여 우선적으로 TodayViewController에 적용하여 현재 Topic을 보여주는 부분에서 생기는 에러를 해결할 예정
 
 * ViewModel들의 재구성
+기존에 중복되는 ViewModel 들을 재구성
+PoemListViewModel : 여러개의 Poem의 ViewModel
+PoemViewModel : Poem 한개의 ViewModel
+TopicViewModel : 추천 주제를 담은 ViewModel
+UserViewModel : 유저들의 정보를 담은 ViewModel
+CurrentUserViewModel : 현재 유저의 ViewModel
 
 * ViewModel 재구성을 통한 리팩토링 진행
