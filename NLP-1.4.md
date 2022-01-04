@@ -30,3 +30,4 @@
     })
   }
 ```
+* 이외에도 DocumentReference+Rx,Networking의 CRUD 메서드들 역시 Single, Completable을 적절하게 활용하여 Refactoring 진행
