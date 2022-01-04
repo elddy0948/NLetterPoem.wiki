@@ -31,3 +31,21 @@
   }
 ```
 * 이외에도 DocumentReference+Rx,Networking의 CRUD 메서드들 역시 Single, Completable을 적절하게 활용하여 Refactoring 진행
+
+* updateLikeCount, deletePoemFromUserAndPoemDB 메서드 재구현
+```swift
+  func updateLikeCount(_ id: String,
+                       author: String,
+                       isIncrease: Bool
+  ) -> Completable {
+   //...
+  }
+
+  func deletePoemFromUserAndPoemDB(
+    poemID: String,
+    userEmail: String
+  ) -> Completable { 
+   //...
+  }
+```
+둘 다 Completable을 사용하여 Complete, Error의 여부만 확인하도록 구현
