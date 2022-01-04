@@ -1,0 +1,32 @@
+## RxSwift Traits를 활용한 리팩토링
+* 현재 commit() 메서드를 보면 `Observable<Void>` 의 형식으로 리턴해주고 있다. 하지만 실제로 이벤트는 completed인지, error가 발생했는지만 확인하면 된다.
+```swift
+  func commit() -> Observable<Void> {
+    return Observable.create({ observer in
+      self.base.commit(completion: { error in
+        guard let error = error else {
+          observer.onNext(())
+          observer.onCompleted()
+          return
+        }
+        observer.onError(error)
+      })
+      return Disposables.create { }
+    })
+  }
+```
+그러므로 Traits중 하나인 Completable을 활용하여 리팩토링 해주었다.
+```swift
+  func commit() -> Completable {
+    return Completable.create(subscribe: { completable in
+      self.base.commit(completion: { error in
+        guard let error = error else {
+          completable(.completed)
+          return
+        }
+        completable(.error(error))
+      })
+      return Disposables.create { }
+    })
+  }
+```
