@@ -49,3 +49,6 @@
   }
 ```
 둘 다 Completable을 사용하여 Complete, Error의 여부만 확인하도록 구현
+
+## PoemDatabaseManager.swift (Completion handler를 사용했었던 코드들)을 RxSwift를 활용하는 방식으로 변경
+* CreateTopicViewController.swift 와 CreatePoemViewController.swift 의 로직들을 변경
